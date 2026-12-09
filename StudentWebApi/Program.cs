@@ -42,6 +42,24 @@ builder.Services.AddDbContextPool<StudentDB>(
 
 var app = builder.Build();
 
+// Aplicar migraciones al iniciar (espera a que MySQL este listo)
+for (int intento = 1; intento <= 15; intento++)
+{
+    try
+    {
+        using var scope = app.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<StudentDB>();
+        db.Database.Migrate();
+        Console.WriteLine("Migraciones aplicadas correctamente");
+        break;
+    }
+    catch (Exception ex) when (intento < 15)
+    {
+        Console.WriteLine($"Esperando a MySQL ({intento}/15): {ex.Message}");
+        Thread.Sleep(5000);
+    }
+}
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
