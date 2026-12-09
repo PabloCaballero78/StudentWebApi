@@ -26,7 +26,7 @@ services:
       ASPNETCORE_ENVIRONMENT: Development
       ConnectionStrings__DefaultConnection: "server=db;port=3306;database=student_db;uid=root;password=root;SslMode=none;AllowPublicKeyRetrieval=true;CharSet=utf8mb4"
     ports:
-      - "5000:80"
+      - "5080:80"
     depends_on:
       db:
         condition: service_healthy
